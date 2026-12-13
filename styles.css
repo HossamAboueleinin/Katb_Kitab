@@ -190,7 +190,7 @@ img { display: block; max-width: 100%; }
   .ic-photo img { object-position: 60% 50%; }
   .ic-photo::after { background: linear-gradient(180deg, transparent 78%, #f3ead8 100%); opacity: .6; }
   .ic-body { left: 6%; right: 6%; top: 48.5%; bottom: 4.5%; gap: 1cqw; justify-content: center; }
-  .ic-title { font-size: 7.4cqw; font-weight: 600; }
+  .ic-title { font-size: 7.4cqw; font-weight: 700; }
   .ic-of { font-size: 3.9cqw; font-weight: 700; letter-spacing: .14em; margin-top: .6cqw; }
   .ic-ar.callig { margin: 1.4cqw 0 1cqw; }
   .ic-ar.callig img { width: 48cqw; }
@@ -198,7 +198,7 @@ img { display: block; max-width: 100%; }
   .ic-facts { font-size: 3.7cqw; font-weight: 700; letter-spacing: .06em; gap: 0 1.6cqw; color: #4a3820; line-height: 1.35; }
   .ic-actions { flex-direction: column; gap: 1.6cqw; margin-top: 2.2cqw; }
   .ic-rsvp { padding: 2.2cqw 5.6cqw; font-size: 3.7cqw; font-weight: 700; letter-spacing: .2em; }
-  .ic-decline { font-size: 4.6cqw; font-weight: 600; color: #6a4c1c; }
+  .ic-decline { font-size: 4.6cqw; font-weight: 700; color: #6a4c1c; }
 }
 @media (orientation: landscape) { .banner-photo img { object-position: 52% 52%; } }
 #cardLayer { position: fixed; inset: 0; z-index: 56; display: grid; place-items: center; pointer-events: none; }
@@ -428,42 +428,58 @@ input::-webkit-contacts-auto-fill-button, input::-webkit-credentials-auto-fill-b
 .dua-en { max-width: 540px; margin: 14px auto 22px; font-family: var(--display); font-style: italic; font-size: 21px; line-height: 1.5; }
 .sign { margin: 0; padding-bottom: 4px; line-height: 1.8; font-family: var(--caps); letter-spacing: .32em; font-size: 13px; color: var(--muted); }
 
+/* "scroll down": a small arrow at the foot of the screen on the reply page, gone once the guest scrolls */
+.scroll-cue {
+  position: fixed; left: 50%; bottom: max(18px, calc(env(safe-area-inset-bottom) + 12px)); z-index: 40;
+  display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 8px 18px 6px; border: 0; border-radius: 999px;
+  background: rgba(52, 38, 20, .9); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);   /* deep brown, so it stands out on the cream page */
+  box-shadow: 0 6px 20px -6px rgba(40, 26, 10, .55), inset 0 0 0 1px rgba(220, 194, 138, .45);
+  font-family: var(--caps); font-weight: 600; letter-spacing: .22em; font-size: 13px; color: #f3e3b8; cursor: pointer;
+  opacity: 0; pointer-events: none; transform: translate(-50%, 8px); transition: opacity .3s ease-out, transform .3s ease-out;
+  -webkit-tap-highlight-color: transparent;
+}
+.scroll-cue.show { opacity: 1; pointer-events: auto; transform: translate(-50%, 0); }
+.scroll-cue svg { width: 20px; height: 20px; fill: none; stroke: #e6cf96; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; animation: cueBob 1.8s ease-in-out infinite; }
+.scroll-cue:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+@keyframes cueBob { 50% { transform: translateY(3px); } }
+
 @media (min-width: 1000px) { body { font-size: 20px; } }
 
 /* phones: the English words a little bigger and bolder, so they're easy to read (computers keep the lighter type) */
 @media (max-width: 640px) {
-  body { font-size: 19px; }
+  body { font-size: 19px; font-weight: 500; }
   .kicker { font-size: 16px; font-weight: 700; }
-  .hint { font-size: 22px; font-weight: 600; }
-  .display { font-size: 52px; font-weight: 500; }
+  .hint { font-size: 22px; font-weight: 700; }
+  .display { font-size: 52px; font-weight: 600; }
   .of-line { font-size: 22px; font-weight: 700; }
-  .facts-line { font-size: 20px; font-weight: 600; }
-  .hijri-line { font-size: 20px; font-weight: 500; }
+  .facts-line { font-size: 20px; font-weight: 700; }
+  .hijri-line { font-size: 20px; font-weight: 600; }
   .unit small { font-size: 13.5px; font-weight: 700; color: var(--ink-soft); }
   .dc-kicker { font-size: 15.5px; font-weight: 700; color: var(--ink-soft); }
-  .dc-day { font-size: 21px; font-weight: 600; }
-  .dc-month { font-size: 24.5px; font-weight: 600; }
-  .dc-time { font-size: 28.5px; font-weight: 600; }
-  .dc-hijri { font-size: 21px; font-weight: 500; }
+  .dc-day { font-size: 21px; font-weight: 700; }
+  .dc-month { font-size: 24.5px; font-weight: 700; }
+  .dc-time { font-size: 28.5px; font-weight: 700; }
+  .dc-hijri { font-size: 21px; font-weight: 600; }
   .dc-venue { font-size: 22.5px; font-weight: 700; }
-  .dc-addr { font-size: 20.5px; font-weight: 600; color: var(--ink); }
+  .dc-addr { font-size: 20.5px; font-weight: 700; color: var(--ink); }
   .dc-actions .btn { font-size: 16px; font-weight: 700; }
   .rc-title { font-size: 27px; font-weight: 700; }
-  .rc-lede { font-size: 21px; font-weight: 600; }
+  .rc-lede { font-size: 21px; font-weight: 700; }
   .lbl { font-size: 17px; font-weight: 700; }
-  .field input, .field textarea { font-size: 21px; font-weight: 500; }
+  .field input, .field textarea { font-size: 21px; font-weight: 600; }
   .btn { font-size: 18px; font-weight: 700; }
   .btn.wide { font-size: 19px; }
-  .text-link { font-size: 21px; font-weight: 600; }
+  .text-link { font-size: 21px; font-weight: 700; }
   .switch-line .text-link { font-size: 19px; }
-  .cal-pop a { font-size: 19px; font-weight: 500; }
-  .cal-note { font-size: 15px; font-weight: 500; }
-  .thanks-title { font-weight: 600; }
-  .thanks-msg { font-size: 20px; font-weight: 500; color: var(--ink); }
-  .preview-note { font-size: 15px; font-weight: 500; }
-  .ayah-en { font-size: 20px; font-weight: 600; color: var(--ink); }
+  .cal-pop a { font-size: 19px; font-weight: 600; }
+  .cal-note { font-size: 15px; font-weight: 600; }
+  .thanks-title { font-weight: 700; }
+  .scroll-cue { font-weight: 700; font-size: 13.5px; }
+  .thanks-msg { font-size: 20px; font-weight: 600; color: var(--ink); }
+  .preview-note { font-size: 15px; font-weight: 600; }
+  .ayah-en { font-size: 20px; font-weight: 700; color: var(--ink); }
   .ayah-en span { font-size: 14px; font-weight: 700; }
-  .dua-en { font-size: 22px; font-weight: 600; }
+  .dua-en { font-size: 22px; font-weight: 700; }
   .sign { font-size: 14px; font-weight: 700; color: var(--ink-soft); }
 }
 

@@ -240,8 +240,9 @@
     if (fx.outline > 0) for (const pts of paths) {
       if (pts.length < 2) continue;
       smoothPath(pts, c);
-      c.shadowColor = 'rgba(226, 184, 100, .9)'; c.shadowBlur = 16; c.strokeStyle = 'rgba(222, 186, 112, .28)'; c.lineWidth = 7; c.stroke();
-      c.shadowBlur = 6; c.strokeStyle = 'rgba(184, 140, 62, .95)'; c.lineWidth = 1.7; c.stroke();
+      const melt = 1 - fx.outline;                                    // as it fades the line softens, melting into the light
+      c.shadowColor = 'rgba(226, 184, 100, .9)'; c.shadowBlur = 16 + 14 * melt; c.strokeStyle = 'rgba(222, 186, 112, .28)'; c.lineWidth = 7 + 4 * melt; c.stroke();
+      c.shadowBlur = 6 + 8 * melt; c.strokeStyle = 'rgba(184, 140, 62, .95)'; c.lineWidth = 1.7; c.stroke();
       c.shadowBlur = 0; c.strokeStyle = 'rgba(255, 246, 220, .7)'; c.lineWidth = .6; c.stroke();
       if (tailOn) {                                                   // the comet's bright tail, tapering behind the star
         const N = Math.min(40, pts.length - 1);
@@ -358,7 +359,7 @@
       sounds.play('heartGlow');                                      // sound 3: the heart fills with light
       await tween(3200, (k) => {
         fx.inner = ss(k / .32);
-        fx.outline = 1 - smooth(.04, .55, k);
+        fx.outline = 1 - Math.pow(k, 1.5);                             // the gold line fades steadily as the light builds, gone just as it peaks
         fx.light = Math.pow(k, 1.5);
         fx.glow = .25 + 2.1 * Math.pow(k, 1.4);
         fx.rays = 2.6 * Math.pow(smooth(.08, 1, k), 1.2);
@@ -625,6 +626,7 @@
     site.inert = false;
     await nextFrame();
     document.body.classList.add('revealed');
+    armCue();                                                     // the "scroll down" arrow appears with the page
     site.classList.add('in');                                     // the page drifts into focus…
     card.classList.add('fade');                                   // …as the card swells softly and melts away
     intro.classList.add('gone');
@@ -634,7 +636,8 @@
     document.body.classList.remove('locked');
     window.scrollTo(0, 0);
     layer.remove(); intro.remove(); embers.destroy(); glitter.destroy();
-    if (showSaved()) {
+    const saved = showSaved();
+    if (saved) {
       await wait(250);
       $('#replyCard').scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'center' });
     } else if (declining) {
@@ -642,7 +645,23 @@
       $('#replyCard').scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'center' });
       setTimeout(() => $('#rsvpForm').elements.name.focus({ preventScroll: true }), 900);
     }
+    setTimeout(settleCue, saved || declining ? 1000 : 0);    // once the page has settled where it's going
   }
+
+  /* ── "scroll down": a small arrow at the foot of the reply page, until the guest scrolls on ── */
+  const cue = $('#scrollCue');
+  let cueOn = false, cueAuto = false, cueFrom = 0;              // cueAuto: the page is still moving by itself, so stay visible
+  const updateCue = () => {
+    if (!cueOn) return;
+    if (cueAuto) { cueFrom = scrollY; cue.classList.add('show'); return; }
+    const left = document.documentElement.scrollHeight - innerHeight - scrollY;
+    cue.classList.toggle('show', left > 140 && scrollY - cueFrom < 60);
+  };
+  function armCue() { cueOn = true; cueAuto = true; updateCue(); }
+  function settleCue() { cueAuto = false; cueFrom = scrollY; updateCue(); }
+  addEventListener('scroll', updateCue, { passive: true });
+  addEventListener('resize', updateCue);
+  cue.addEventListener('click', () => scrollBy({ top: innerHeight * .7, behavior: reduced ? 'auto' : 'smooth' }));
 
   /* ═══════════════ the reply form ═══════════════ */
   // A reply is remembered on this device, so guests can see and change it when they come back. It carries an ID,
