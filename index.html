@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Katb Kitab · You're Invited</title>
+  <meta name="description" content="You are warmly invited to our Katb Kitab." />
+  <meta name="theme-color" content="#efe7d8" />
+  <!-- Link previews in messaging apps: once the site is published, change og:image to its full https:// address -->
+  <meta property="og:title" content="You're invited to our Katb Kitab" />
+  <meta property="og:description" content="Open your invitation" />
+  <meta property="og:image" content="assets/couple-nikah.jpg" />
+  <link rel="preload" as="image" href="assets/rug-cream-p.jpg" media="(orientation: portrait)" />
+  <link rel="preload" as="image" href="assets/rug-cream-l.jpg" media="(orientation: landscape)" />
+  <link rel="preload" as="image" href="assets/seal-crescent.webp" />
+  <link rel="preload" as="image" href="assets/couple-nikah.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Aref+Ruqaa:wght@400;700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Cormorant+SC:wght@400;500;600&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=58" />
+</head>
+<body class="locked">
+
+<!-- ═══════════════════════ 1 · THE LETTER ═══════════════════════ -->
+<section id="intro" aria-label="Your invitation">
+  <picture class="intro-photo">
+    <source media="(orientation: landscape)" srcset="assets/rug-cream-l.jpg" />
+    <img src="assets/rug-cream-p.jpg" alt="" />
+  </picture>
+  <div class="sunlight" aria-hidden="true"></div>
+  <div class="intro-vignette" aria-hidden="true"></div>
+  <canvas class="fx" id="embers" aria-hidden="true"></canvas>
+  <canvas class="fx" id="trail" aria-hidden="true"></canvas>
+  <canvas class="fx" id="glitter" aria-hidden="true"></canvas>
+  <span class="shooting-star" id="star" aria-hidden="true"><i></i></span>
+  <span class="shooting-star" id="star2" aria-hidden="true"><i></i></span>
+
+  <button class="begin" id="begin" type="button" aria-label="Tap to open your invitation">
+    <span class="begin-line" aria-hidden="true"></span>
+    <span class="begin-en">Tap to open your invitation</span>
+    <span class="begin-ar" lang="ar" dir="rtl">اضغط لفتح دعوتك</span>
+  </button>
+
+  <div class="intro-copy top">
+    <p class="kicker">An invitation, sealed for you</p>
+    <p class="kicker-ar" lang="ar" dir="rtl">دعوة خاصة لك</p>
+  </div>
+
+  <div class="env-stage" id="envStage">
+    <button class="env" id="env" aria-label="Open the invitation">
+      <span class="env-shadow soft"></span>
+      <span class="env-shadow contact"></span>
+      <span class="env-back"><span class="liner"><span class="liner-foil"></span></span></span>
+
+      <!-- inside: the invitation card -->
+      <span class="card" id="card"><span class="card-in">
+        <span class="ic-photo"><img src="assets/couple-nikah.jpg" alt="" /></span>
+        <span class="ic-border"></span>
+        <span class="ic-body">
+          <span class="ic-title">The Katb Kitab</span>
+          <span class="ic-of">of <span data-bind="groom.en"></span> &amp; <span data-bind="bride.en"></span></span>
+          <span class="ic-ar gilt callig" lang="ar" dir="rtl"><span data-bind="groom.ar"></span> <span class="ic-wa">و</span> <span data-bind="bride.ar"></span></span>
+          <span class="ic-facts"><span data-bind-date="short"></span><i>·</i><span data-bind="timeLabel"></span><i>·</i><span data-bind="venue.name"></span></span>
+          <span class="ic-actions">
+            <span class="ic-rsvp" data-act="yes">RSVP <span lang="ar">تأكيد الحضور</span></span>
+            <span class="ic-decline" data-act="no">Regretfully can't attend</span>
+          </span>
+        </span>
+      </span></span>
+
+      <span class="pocket"><span class="pocket-paper">
+        <svg class="pocket-folds" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+          <defs>
+            <linearGradient id="foldL" x1="0" x2="1"><stop offset="0" stop-color="#6b5434" stop-opacity="0"/><stop offset="1" stop-color="#6b5434" stop-opacity=".14"/></linearGradient>
+            <linearGradient id="foldR" x1="1" x2="0"><stop offset="0" stop-color="#6b5434" stop-opacity=".04"/><stop offset="1" stop-color="#6b5434" stop-opacity=".2"/></linearGradient>
+            <linearGradient id="foldB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".2"/><stop offset="1" stop-color="#6b5434" stop-opacity=".08"/></linearGradient>
+          </defs>
+          <path d="M0,0 L48,58 L0,100 Z" fill="url(#foldL)"/>
+          <path d="M100,0 L52,58 L100,100 Z" fill="url(#foldR)"/>
+          <path d="M0,100 L46,55 Q50,51 54,55 L100,100 Z" fill="url(#foldB)"/>
+          <path d="M0,100 L46,55 Q50,51 54,55 L100,100" fill="none" stroke="#4a3a22" stroke-opacity=".22" stroke-width="1.2" vector-effect="non-scaling-stroke"/>
+          <path d="M0,100 L46,55 Q50,51 54,55 L100,100" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width=".8" transform="translate(0 .35)" vector-effect="non-scaling-stroke"/>
+        </svg>
+      </span></span>
+
+      <span class="flap" id="flap">
+        <span class="flap-face flap-out"></span>
+        <span class="flap-face flap-in"><span class="liner"><span class="liner-foil"></span></span></span>
+      </span>
+      <span class="env-light" aria-hidden="true"></span>
+
+      <span class="seal" id="seal" aria-hidden="true">
+        <span class="seal-glow"></span>
+        <span class="seal-body">
+          <span class="seal-half l"></span>
+          <span class="seal-half r"></span>
+          <span class="seal-sheen"></span>
+        </span>
+      </span>
+    </button>
+  </div>
+
+  <div class="intro-copy bottom" id="hint" aria-live="polite">
+    <span class="hint-line"></span>
+    <p class="hint" id="hintEn">Tap the letter to open</p>
+    <p class="hint-ar" id="hintAr" lang="ar" dir="rtl">اضغط على الرسالة لفتحها</p>
+  </div>
+</section>
+
+<!-- the invitation card lives here once it leaves the envelope -->
+<div id="cardLayer" aria-live="polite"></div>
+
+<button class="ctl sound" id="soundBtn" aria-label="Mute music" aria-pressed="true">
+  <span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+  <svg class="ico-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M17 9l5 6M22 9l-5 6" fill="none"/></svg>
+</button>
+
+<!-- ═══════════════════════ 4 · REPLY ═══════════════════════ -->
+<main id="site" inert>
+  <header class="banner" aria-hidden="true">
+    <div class="banner-photo"><img src="assets/couple-nikah.jpg" alt="" /></div>
+    <div class="banner-fade"></div>
+  </header>
+
+  <section id="rsvp" class="rsvp">
+    <div class="rsvp-head">
+      <p class="bism gilt top-bism" lang="ar">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p>
+      <h2 class="display">The Katb Kitab</h2>
+      <p class="of-line">of <span data-bind="groom.en"></span> &amp; <span data-bind="bride.en"></span></p>
+      <p class="names"><span lang="ar" class="names-ar callig"><span data-bind="groom.ar"></span> <span class="amp">&amp;</span> <span data-bind="bride.ar"></span></span></p>
+      <div class="laurel" aria-hidden="true"><img src="assets/olive-2.webp" alt="" /><span></span><img src="assets/olive-2.webp" alt="" /></div>
+      <p class="facts-line"><span data-bind-date="short"></span><i>·</i><span data-bind="timeLabel"></span><i>·</i><span data-bind="venue.name"></span></p>
+      <p class="hijri-line"><span class="hijri-en"></span> · <span lang="ar" class="hijri-ar"></span></p>
+    </div>
+
+    <div class="reply-grid">
+    <div class="day-card" id="details">
+      <p class="dc-kicker">Save the date</p>
+      <p class="dc-day" data-bind-date="weekday"></p>
+      <p class="dc-date"><span class="dc-num" data-bind-date="daynum"></span><span class="dc-month" data-bind-date="monthyear"></span></p>
+      <p class="dc-time" data-bind="timeLabel"></p>
+      <p class="dc-hijri"><span lang="ar" class="hijri-ar"></span></p>
+      <div class="dc-rule" aria-hidden="true"><span></span><b>✦</b><span></span></div>
+      <p class="dc-venue" data-bind="venue.name"></p>
+      <p class="dc-addr" data-bind="venue.address"></p>
+      <div class="dc-actions">
+        <div class="cal-wrap">
+          <button class="btn ghost" id="calBtn" aria-expanded="false" aria-controls="calPop">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>
+            Save the Date
+          </button>
+          <div class="cal-pop" id="calPop" hidden>
+            <a id="gcalLink" target="_blank" rel="noopener">Google Calendar</a>
+            <a id="icsLink" download="katb-kitab.ics">Apple Calendar</a>
+            <p class="cal-note">Opened inside a messaging or social app? If nothing happens, open this page in your phone's browser first.</p>
+          </div>
+        </div>
+        <a class="btn gold" id="dirLink" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 3L3 10.5l7.5 3L13.5 21z"/></svg>
+          Directions
+        </a>
+      </div>
+    </div>
+
+    <div class="reply-card" id="replyCard">
+      <form id="rsvpForm" novalidate>
+        <input type="hidden" name="attending" value="Yes" />
+        <p class="rc-title" id="rcTitle">Kindly Reply</p>
+        <p class="rc-lede" id="rcLede">We're so happy you can join us. Kindly reply by <span data-bind="rsvpBy"></span>.</p>
+
+        <label class="field">
+          <span class="lbl">Your full name</span>
+          <input name="name" type="text" autocomplete="off" autocorrect="off" spellcheck="false" data-lpignore="true" data-form-type="other" required maxlength="120" />
+        </label>
+
+        <div class="if-yes" id="ifYes">
+          <div class="field">
+            <span class="lbl" id="partyLbl">How many in your party, including you?</span>
+            <div class="stepper" role="group" aria-labelledby="partyLbl">
+              <button type="button" data-step="-1" aria-label="Fewer guests">−</button>
+              <input name="guests" type="number" min="1" value="1" inputmode="numeric" aria-labelledby="partyLbl" />
+              <button type="button" data-step="1" aria-label="More guests">+</button>
+            </div>
+          </div>
+          <label class="field" id="guestNamesField" hidden>
+            <span class="lbl">Names of those coming with you</span>
+            <input name="guestNames" maxlength="400" placeholder="e.g. Ahmed, Fatima" />
+          </label>
+        </div>
+
+
+        <button class="btn solid wide" type="submit" id="sendBtn">Seal &amp; Send</button>
+        <p class="form-error" role="alert"></p>
+        <p class="switch-line"><button type="button" class="text-link" id="switchBtn">Can't make it after all?</button></p>
+      </form>
+
+      <div class="thanks" id="rsvpThanks" hidden tabindex="-1">
+        <img class="stamp" src="assets/seal-crescent.webp" alt="" />
+        <p class="thanks-ar" lang="ar" dir="rtl">جزاكم الله خيرًا</p>
+        <p class="thanks-title" id="rsvpThanksTitle">Thank you</p>
+        <p class="thanks-msg" id="rsvpThanksMsg"></p>
+        <p class="preview-note" hidden>Preview mode: replies aren't being saved yet. Add your Google Sheet link in config.js.</p>
+        <p class="thanks-links"><button class="text-link" type="button" data-change>Change my reply</button><span aria-hidden="true">·</span><button class="text-link" type="button" data-reset="rsvp">Reply for someone else</button></p>
+      </div>
+
+      <!-- shown when this device has already sent a reply -->
+      <div class="thanks saved" id="rsvpSaved" hidden tabindex="-1">
+        <img class="stamp" src="assets/seal-crescent.webp" alt="" />
+        <p class="thanks-title" id="savedTitle">You've already replied</p>
+        <p class="thanks-msg" id="savedMsg"></p>
+        <button class="btn solid" type="button" data-change>Update RSVP</button>
+        <p class="thanks-links"><button class="text-link" type="button" data-reset="rsvp">Reply for someone else</button></p>
+      </div>
+    </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <p class="ayah-ar" lang="ar" dir="rtl">وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَاجًا لِّتَسْكُنُوا إِلَيْهَا وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً</p>
+    <p class="ayah-en">“And among His signs is that He created for you spouses from among yourselves, that you may find tranquillity in them; and He placed between you affection and mercy.” <span>Ar-Rūm 30:21</span></p>
+    <div class="laurel wide" aria-hidden="true"><img src="assets/olive-1.webp" alt="" /><svg viewBox="0 0 40 40"><path d="M20 2 25 15 38 20 25 25 20 38 15 25 2 20 15 15Z"/><rect x="11" y="11" width="18" height="18" transform="rotate(45 20 20)"/></svg><img src="assets/olive-1.webp" alt="" /></div>
+    <p class="dua-ar gilt" lang="ar" dir="rtl">بَارَكَ اللَّهُ لَكُمَا وَبَارَكَ عَلَيْكُمَا وَجَمَعَ بَيْنَكُمَا فِي خَيْرٍ</p>
+    <p class="dua-en">May Allah bless you both, shower His blessings upon you, and unite you in goodness.</p>
+    <p class="sign"><span data-bind="groom.en"></span> &amp; <span data-bind="bride.en"></span> · <span data-bind-date="year"></span></p>
+
+  </footer>
+</main>
+
+<script src="config.js?v=58"></script>
+<script src="sounds/sound-settings.js?v=58"></script>
+<script src="sound.js?v=58"></script>
+<script src="effects.js?v=58"></script>
+<script src="app.js?v=58"></script>
+</body>
+</html>
