@@ -27,5 +27,5 @@ window.CONFIG = {
 
   // Paste your Google Apps Script Web App URL here (see README.md).
   // Leave empty to test the site without saving responses.
-  sheetUrl: '',
+  sheetUrl: 'https://script.google.com/macros/s/AKfycbyVqC4bQT3v4_rfWGuJNSmBy35lFlcm9PpSR7CxJGQW2BiswtLQpPz_yrUyzTV1YoxR/exec',
 };
