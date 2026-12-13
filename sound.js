@@ -11,6 +11,8 @@
       this.muted = false; this.on = false;                         // on: the music is playing
       this.buffers = {}; this.els = {}; this.live = new Set(); this.primed = false;
       this.ctx = null; this.master = null; this.music = null;
+      // iPhones silence web audio when the phone is on silent; 'playback' makes the invitation play like music or a video does
+      this.playbackSession();
       const AC = window.AudioContext || window.webkitAudioContext;
       if (AC) { try { this.ctx = new AC(); this.master = this.ctx.createGain(); this.master.connect(this.ctx.destination); } catch (e) { this.ctx = null; } }
       const web = this.ctx && /^https?:$/.test(location.protocol);
@@ -27,9 +29,18 @@
       }
     }
 
+    playbackSession() { try { if (navigator.audioSession && navigator.audioSession.type !== 'playback') navigator.audioSession.type = 'playback'; } catch (e) {} }
+
     // call during a tap: browsers only allow sound after the guest has touched the page
     unlock() {
-      if (this.ctx && this.ctx.state !== 'running') this.ctx.resume().catch(() => {});
+      this.playbackSession();
+      if (this.ctx) {
+        if (this.ctx.state !== 'running') this.ctx.resume().catch(() => {});
+        if (!this.woken) {                                         // phones: a moment of silence played during the tap opens the audio for good
+          this.woken = true;
+          try { const b = this.ctx.createBuffer(1, 1, 22050), src = this.ctx.createBufferSource(); src.buffer = b; src.connect(this.ctx.destination); src.start(0); } catch (e) {}
+        }
+      }
       if (!this.primed) {                                          // iPhones: wake each sound once so it may play later by itself
         this.primed = true;
         for (const [name, el] of Object.entries(this.els)) {
@@ -42,7 +53,7 @@
       }
       return true;
     }
-    nudge() { if (this.ctx && this.ctx.state === 'suspended' && !this.muted) this.ctx.resume().catch(() => {}); }
+    nudge() { if (this.ctx && this.ctx.state !== 'running' && this.ctx.state !== 'closed' && !this.muted) this.ctx.resume().catch(() => {}); }   // 'interrupted' too, e.g. after a phone call
 
     // a one-off sound effect
     play(name) {
@@ -160,7 +171,7 @@
     }
     // when the guest switches away from the page, and back
     sleep() { if (this.ctx) this.ctx.suspend().catch(() => {}); const el = this.els.music; if (el && this.on) el.pause(); }
-    wake() { if (this.muted) return; if (this.ctx) this.ctx.resume().catch(() => {}); const el = this.els.music; if (el && this.on && !this.music) el.play().catch(() => {}); }
+    wake() { if (this.muted) return; this.playbackSession(); if (this.ctx) this.ctx.resume().catch(() => {}); const el = this.els.music; if (el && this.on && !this.music) el.play().catch(() => {}); }
 
     // the heart's sounds, named for the moments in the story
     glow() { this.play('heartGlow'); }

@@ -179,18 +179,26 @@ img { display: block; max-width: 100%; }
   .ic-rsvp { padding: 5px 12px; font-size: 11px; letter-spacing: .16em; }
   .ic-decline { font-size: 13px; }
 }
-/* phones (portrait): a slightly taller card and compact type, so every line fits on the cream side */
+/* phones (portrait): the card stands upright, the photograph framed across the top and the words beneath it.
+   Inside the envelope it's a slimmer card standing in the pocket; it grows to full size as it comes out.
+   Its type is sized to the card's width (cqw), so it fits the same way on every phone */
 @media (max-width: 640px) and (orientation: portrait) {
-  :root { --card-ar: 1.36; }
-  .ic-photo { width: 50%; }
-  .ic-body { left: 51.5%; right: 3.5%; top: 5%; bottom: 5%; gap: 2px; }
-  .ic-title { font-size: 20px; }
-  .ic-of { font-size: 11.5px; letter-spacing: .1em; }
-  .ic-ar { font-size: 25px; line-height: 1.25; }
-  .ic-facts { font-size: 11px; letter-spacing: .05em; }
-  .ic-actions { margin-top: 3px; }
-  .ic-rsvp { padding: 6px 14px; font-size: 11.5px; letter-spacing: .18em; }
-  .ic-decline { font-size: 14px; }
+  :root { --card-ar: .7; }
+  .card { left: 28%; width: 44%; top: 6%; }
+  .ic-photo { left: 0; right: 0; top: 0; bottom: auto; width: 100%; height: 50%;
+    -webkit-mask: linear-gradient(180deg, #000 70%, rgba(0, 0, 0, .45) 88%, transparent 100%); mask: linear-gradient(180deg, #000 70%, rgba(0, 0, 0, .45) 88%, transparent 100%); }   /* the couple stays clear; only the carpet melts into the paper */
+  .ic-photo img { object-position: 60% 50%; }
+  .ic-photo::after { background: linear-gradient(180deg, transparent 78%, #f3ead8 100%); opacity: .6; }
+  .ic-body { left: 6%; right: 6%; top: 48.5%; bottom: 4.5%; gap: 1cqw; justify-content: center; }
+  .ic-title { font-size: 7.4cqw; font-weight: 600; }
+  .ic-of { font-size: 3.9cqw; font-weight: 700; letter-spacing: .14em; margin-top: .6cqw; }
+  .ic-ar.callig { margin: 1.4cqw 0 1cqw; }
+  .ic-ar.callig img { width: 48cqw; }
+  .ic-ar { font-size: 9cqw; }
+  .ic-facts { font-size: 3.7cqw; font-weight: 700; letter-spacing: .06em; gap: 0 1.6cqw; color: #4a3820; line-height: 1.35; }
+  .ic-actions { flex-direction: column; gap: 1.6cqw; margin-top: 2.2cqw; }
+  .ic-rsvp { padding: 2.2cqw 5.6cqw; font-size: 3.7cqw; font-weight: 700; letter-spacing: .2em; }
+  .ic-decline { font-size: 4.6cqw; font-weight: 600; color: #6a4c1c; }
 }
 @media (orientation: landscape) { .banner-photo img { object-position: 52% 52%; } }
 #cardLayer { position: fixed; inset: 0; z-index: 56; display: grid; place-items: center; pointer-events: none; }
@@ -257,6 +265,12 @@ img { display: block; max-width: 100%; }
 .begin-line { display: block; width: 1px; height: clamp(38px, 3.4vw, 56px); background: linear-gradient(transparent, #b08d4a); animation: hintLine 2.4s ease-in-out infinite; transform-origin: bottom; }
 .begin-en { font-family: var(--caps); font-weight: 600; letter-spacing: .26em; font-size: clamp(15px, calc(8px + 1.25vw), 30px); text-shadow: 0 0 2px rgba(255, 253, 246, .9), 0 0 16px rgba(255, 253, 246, .9), 0 0 30px rgba(255, 253, 246, .7); animation: breathe 3.2s ease-in-out infinite; }
 .begin-ar { font-family: var(--ar); color: #9a7432; font-size: clamp(19.5px, calc(12px + 1.6vw), 40px); text-shadow: 0 0 2px rgba(255, 253, 246, .9), 0 0 16px rgba(255, 253, 246, .9); animation: breathe 3.2s ease-in-out infinite .2s; }
+/* phones: a little bigger and bolder, so it reads at a glance (it wraps neatly onto two lines on the narrowest screens) */
+@media (max-width: 600px) {
+  .begin { padding: 0 18px; }
+  .begin-en { font-size: 18px; font-weight: 700; letter-spacing: .2em; color: #3d2c15; text-align: center; line-height: 1.45; text-wrap: balance; }
+  .begin-ar { font-size: 23px; font-weight: 700; }
+}
 @keyframes breathe { 50% { opacity: .62; } }
 .sound.muted .ico-off { display: block; }
 
@@ -415,6 +429,43 @@ input::-webkit-contacts-auto-fill-button, input::-webkit-credentials-auto-fill-b
 .sign { margin: 0; padding-bottom: 4px; line-height: 1.8; font-family: var(--caps); letter-spacing: .32em; font-size: 13px; color: var(--muted); }
 
 @media (min-width: 1000px) { body { font-size: 20px; } }
+
+/* phones: the English words a little bigger and bolder, so they're easy to read (computers keep the lighter type) */
+@media (max-width: 640px) {
+  body { font-size: 19px; }
+  .kicker { font-size: 16px; font-weight: 700; }
+  .hint { font-size: 22px; font-weight: 600; }
+  .display { font-size: 52px; font-weight: 500; }
+  .of-line { font-size: 22px; font-weight: 700; }
+  .facts-line { font-size: 20px; font-weight: 600; }
+  .hijri-line { font-size: 20px; font-weight: 500; }
+  .unit small { font-size: 13.5px; font-weight: 700; color: var(--ink-soft); }
+  .dc-kicker { font-size: 15.5px; font-weight: 700; color: var(--ink-soft); }
+  .dc-day { font-size: 21px; font-weight: 600; }
+  .dc-month { font-size: 24.5px; font-weight: 600; }
+  .dc-time { font-size: 28.5px; font-weight: 600; }
+  .dc-hijri { font-size: 21px; font-weight: 500; }
+  .dc-venue { font-size: 22.5px; font-weight: 700; }
+  .dc-addr { font-size: 20.5px; font-weight: 600; color: var(--ink); }
+  .dc-actions .btn { font-size: 16px; font-weight: 700; }
+  .rc-title { font-size: 27px; font-weight: 700; }
+  .rc-lede { font-size: 21px; font-weight: 600; }
+  .lbl { font-size: 17px; font-weight: 700; }
+  .field input, .field textarea { font-size: 21px; font-weight: 500; }
+  .btn { font-size: 18px; font-weight: 700; }
+  .btn.wide { font-size: 19px; }
+  .text-link { font-size: 21px; font-weight: 600; }
+  .switch-line .text-link { font-size: 19px; }
+  .cal-pop a { font-size: 19px; font-weight: 500; }
+  .cal-note { font-size: 15px; font-weight: 500; }
+  .thanks-title { font-weight: 600; }
+  .thanks-msg { font-size: 20px; font-weight: 500; color: var(--ink); }
+  .preview-note { font-size: 15px; font-weight: 500; }
+  .ayah-en { font-size: 20px; font-weight: 600; color: var(--ink); }
+  .ayah-en span { font-size: 14px; font-weight: 700; }
+  .dua-en { font-size: 22px; font-weight: 600; }
+  .sign { font-size: 14px; font-weight: 700; color: var(--ink-soft); }
+}
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .2s !important; }
