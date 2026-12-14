@@ -17,12 +17,12 @@ window.CONFIG = {
   durationHours: 3,            // used for calendar invites
 
   venue: {
-    name: 'Cambridge Islamic Centre',
+    name: 'Hespler Mesjid',
     address: '64 Winston Blvd, Cambridge, ON N3C 1L6',
-    mapsQuery: 'Cambridge Islamic Centre, 64 Winston Blvd, Cambridge, ON N3C 1L6, Canada', // what to search for in the maps app
+    mapsQuery: '64 Winston Blvd, Cambridge, ON N3C 1L6, Canada', // what to search for in the maps app
   },
 
-  rsvpBy: 'April 18, 2027',
+  rsvpBy: 'April 1st, 2027',
   maxGuests: 6,                // max party size someone can RSVP for
 
   // Paste your Google Apps Script Web App URL here (see README.md).
