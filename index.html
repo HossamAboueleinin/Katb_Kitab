@@ -17,7 +17,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Aref+Ruqaa:wght@400;700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600;1,700&family=Cormorant+SC:wght@400;500;600;700&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=72" />
+  <link rel="stylesheet" href="styles.css?v=73" />
 </head>
 <body class="locked">
 
@@ -160,7 +160,7 @@
           </button>
           <div class="cal-pop" id="calPop" hidden>
             <a id="gcalLink" target="_blank" rel="noopener">Google Calendar</a>
-            <a id="icsLink" download="katb-kitab.ics">Apple Calendar</a>
+            <a id="icsLink" href="katb-kitab.ics">Apple Calendar</a>
             <p class="cal-note">Opened inside a messaging or social app? If nothing happens, open this page in your phone's browser first.</p>
           </div>
         </div>
@@ -224,12 +224,15 @@
     </div>
   </section>
 
+  <footer class="footer">
+    <p class="sign"><span data-bind="groom.en"></span> &amp; <span data-bind="bride.en"></span> · <span data-bind-date="year"></span></p>
+  </footer>
 </main>
 
-<script src="config.js?v=72"></script>
-<script src="sounds/sound-settings.js?v=72"></script>
-<script src="sound.js?v=72"></script>
-<script src="effects.js?v=72"></script>
-<script src="app.js?v=72"></script>
+<script src="config.js?v=73"></script>
+<script src="sounds/sound-settings.js?v=73"></script>
+<script src="sound.js?v=73"></script>
+<script src="effects.js?v=73"></script>
+<script src="app.js?v=73"></script>
 </body>
 </html>

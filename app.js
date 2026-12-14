@@ -51,12 +51,7 @@
   const stamp = (d) => d.toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, '');
   const title = `Katb Kitab · ${C.groom.en} & ${C.bride.en}`;
   const details = `You are warmly invited to the Katb Kitab of ${C.groom.en} & ${C.bride.en}.\n${location.href.split('#')[0]}`;
-  const esc = (s) => s.replace(/([,;\\])/g, '\\$1').replace(/\n/g, '\\n');
-  const ics = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//KatbKitab//Invite//EN', 'BEGIN:VEVENT',
-    `UID:${stamp(start)}-katbkitab@invite`, `DTSTAMP:${stamp(new Date())}`, `DTSTART:${stamp(start)}`, `DTEND:${stamp(end)}`,
-    `SUMMARY:${esc(title)}`, `LOCATION:${esc(C.venue.name + ', ' + C.venue.address)}`, `DESCRIPTION:${esc(details)}`,
-    'BEGIN:VALARM', 'TRIGGER:-P1D', 'ACTION:DISPLAY', 'DESCRIPTION:Katb Kitab tomorrow', 'END:VALARM', 'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
-  $('#icsLink').href = 'data:text/calendar;charset=utf-8,' + encodeURIComponent(ics);
+  // Apple Calendar opens the real calendar file, katb-kitab.ics, which sits beside index.html (iPhones won't open one made inside the page)
   $('#gcalLink').href = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(title)}&dates=${stamp(start)}/${stamp(end)}&details=${encodeURIComponent(details)}&location=${encodeURIComponent(C.venue.name + ', ' + C.venue.address)}`;
   const calBtn = $('#calBtn'), calPop = $('#calPop');
   const setCal = (open) => { calPop.hidden = !open; calBtn.setAttribute('aria-expanded', String(open)); };
