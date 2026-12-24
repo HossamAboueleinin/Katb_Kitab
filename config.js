@@ -11,9 +11,9 @@ window.CONFIG = {
 
   // Event date & time, in the venue's local time
   date: '2027-05-09',          // YYYY-MM-DD
-  time: '15:00',               // 24h HH:MM
+  time: '14:30',               // 24h HH:MM
   utcOffset: '-04:00',         // venue's UTC offset on that date (e.g. -04:00 Toronto in summer, -05:00 in winter, +08:00 Malaysia)
-  timeLabel: '3:00 PM',        // how the time is shown on the card
+  timeLabel: '2:30 PM',        // how the time is shown on the card
   durationHours: 2,            // used for calendar invites
 
   venue: {
