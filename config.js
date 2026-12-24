@@ -11,15 +11,15 @@ window.CONFIG = {
 
   // Event date & time, in the venue's local time
   date: '2027-05-09',          // YYYY-MM-DD
-  time: '14:00',               // 24h HH:MM
+  time: '15:00',               // 24h HH:MM
   utcOffset: '-04:00',         // venue's UTC offset on that date (e.g. -04:00 Toronto in summer, -05:00 in winter, +08:00 Malaysia)
-  timeLabel: '2:00 PM',        // how the time is shown on the card
-  durationHours: 3,            // used for calendar invites
+  timeLabel: '3:00 PM',        // how the time is shown on the card
+  durationHours: 2,            // used for calendar invites
 
   venue: {
-    name: 'Hespler Mesjid',
-    address: '64 Winston Blvd, Cambridge, ON N3C 1L6',
-    mapsQuery: '64 Winston Blvd, Cambridge, ON N3C 1L6, Canada', // what to search for in the maps app
+    name: 'Dunbar Mesjid',
+    address: '1550 Dunbar Rd, Cambridge',
+    mapsQuery: '1550 Dunbar Rd, Cambridge, ON N1R 8J5, Canada', // what to search for in the maps app
   },
 
   rsvpBy: 'April 1st, 2027',
